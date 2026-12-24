@@ -194,7 +194,7 @@ El seed también crea 12 **socios simulados** (`socio-01@socios.example.com` a `
 | GET | `/api/recursos/:id/disponibilidad?fecha=YYYY-MM-DD` | público | Los horarios de una cancha en un día: libre, ocupado, pasado o (con sesión) mío |
 | GET | `/api/disponibilidad?fecha=YYYY-MM-DD` | público | Todo el club en un día, hora por hora: el precio y cómo está cada cancha |
 | GET | `/api/pronostico?fecha=YYYY-MM-DD` | público | El pronóstico del tiempo en Santiago, hora por hora (`503` si no hay pronóstico) |
-| POST | `/api/asistente` | público (con sesión, reserva a su nombre) | Le manda la conversación al asistente y la respuesta llega de a poco. Hasta 20 mensajes cada 10 minutos y 30 al día por visitante, y 110 al día entre todos |
+| POST | `/api/asistente` | público (con sesión, reserva a su nombre) | Le manda la conversación al asistente y la respuesta llega de a poco. Hasta 20 mensajes cada 10 minutos y 25 al día por visitante, y 90 al día entre todos |
 | POST | `/api/reservas` | jugador | Reserva un horario (`201`, o `409` si ya está ocupado) |
 | GET | `/api/reservas/mias` | jugador | Mis próximas reservas |
 | GET | `/api/reservas/:id/correo` | dueño o admin | El correo de confirmación de una reserva, para mostrarlo en la página |
@@ -244,7 +244,7 @@ Todo está en planes gratis:
 | API (Express + Socket.io) | **Render** | Socket.io necesita un servidor siempre encendido que mantenga las conexiones abiertas. Vercel corre funciones que se encienden, responden y se apagan, así que no sirve para la API. |
 | Base de datos | **Neon** (PostgreSQL 17) | Se duerme sin uso, pero despierta sola en cuanto llega una consulta. Supabase pausa la base de datos después de 7 días sin actividad, y la PostgreSQL gratis de Render se borra a los 30 días. |
 | Correos | **Brevo** | Envía hasta 300 correos al día gratis, sin tener un dominio propio. |
-| IA para conversar | **Groq** | Plan gratis sin tarjeta, responde en menos de un segundo y no entrena con lo que se le manda. Cada modelo tiene su propia cuota (unos 200.000 tokens al día), así que tres modelos de Groq en cadena dan para más mensajes. |
+| IA para conversar | **Groq** | Plan gratis sin tarjeta, responde en menos de un segundo y no entrena con lo que se le manda. Cada modelo tiene su propia cuota (100 pedidos y unos 200.000 tokens al día), así que tres modelos de Groq en cadena dan para más mensajes. |
 | Vectores y último respaldo | **Gemini** (Google AI Studio) | Gratis y sin tarjeta, pero para conversar daba solo 20 pedidos al día, así que conversa solo cuando los de Groq no pueden. Los vectores del RAG sí tienen cuota de sobra. |
 | Pronóstico del tiempo | **MET Norway** (api.met.no) | Gratis, sin clave y con licencia CC BY 4.0, que permite el uso comercial. Open-Meteo gratis es solo para uso no comercial. |
 | Despertador | **UptimeRobot** | Render apaga la API después de 15 minutos sin visitas. UptimeRobot visita `/api/salud` cada 5 minutos para que no se duerma, y avisa por correo si la demo se cae. |
@@ -275,7 +275,7 @@ Todo está en planes gratis:
 
 **Cuatro modelos gratis en cadena.** La cadena de respaldo (`respaldo.ts`) es un modelo más para el AI SDK, pero por dentro le pregunta a cada modelo en orden. Si uno responde 429 (se acabó su cuota), le pregunta al siguiente de inmediato, y ese modelo "descansa" lo que pide Groq: los mensajes siguientes van directo al que sigue. El AI SDK ya no reintenta solo, porque antes esperaba hasta 17 s sin avisar. Si todos descansan, la API responde enseguida, sin hacerle a la IA un pedido que va a fallar: "prueba en unos segundos" o, si va para largo, "el asistente está descansando, mientras tanto puedes reservar en la grilla", y el chat se cierra.
 
-**Cada token cuenta.** Groq gratis deja 8.000 tokens por minuto, y cada pedido lleva las instrucciones y la descripción de las herramientas: unos 1.780 tokens medidos, aunque la pregunta sea "Hola". Por eso las instrucciones son cortas, la IA razona poco (`reasoning: "low"`) y tiene como mucho 5 pasos por respuesta. Al medir apareció que `z.iso.date()` le agregaba a cada herramienta una regla larguísima para los años bisiestos: se cambió por una revisión simple y cada pedido bajó un 14 %. Con eso se calcularon los límites: 110 mensajes al día entre todos los visitantes, 30 por visitante y 20 cada 10 minutos.
+**Cada token cuenta.** Groq gratis deja 8.000 tokens por minuto, y cada pedido lleva las instrucciones y la descripción de las herramientas: unos 1.780 tokens medidos, aunque la pregunta sea "Hola". Por eso las instrucciones son cortas, la IA razona poco (`reasoning: "low"`) y tiene como mucho 5 pasos por respuesta. Al medir apareció que `z.iso.date()` le agregaba a cada herramienta una regla larguísima para los años bisiestos: se cambió por una revisión simple y cada pedido bajó un 14 %. Groq también deja solo 100 pedidos al día por modelo, y una respuesta usa 2 o 3. Con eso se calcularon los límites: 90 mensajes al día entre todos los visitantes, 25 por visitante y 20 cada 10 minutos.
 
 **Los datos personales no van a la IA gratis.** El asistente nunca pide nombre, correo ni teléfono: reserva como el jugador que ya está en la página. El chat avisa que no se escriban datos personales, porque el plan gratis de Gemini usa lo que se le manda para mejorar sus productos. Por la misma razón, y porque sus términos no permiten el plan gratis allí, a los visitantes de Europa, Suiza y el Reino Unido no se les pregunta nada a Gemini: el puente de la página le pasa a la API el país del visitante (que pone Vercel) y la API solo le cree si viene con la clave de la página.
 
@@ -350,7 +350,7 @@ Todo está en planes gratis:
 - El límite de 10 correos al día por dirección vive en la memoria de la API: si se reinicia, la cuenta empieza de cero.
 - Los correos salen desde una dirección de Gmail confirmada en Brevo, no desde un dominio propio. Algunos programas de correo los pueden mandar a spam; con un dominio propio y sus registros SPF y DKIM eso mejora.
 - La actividad de los socios es simulada: la demo lo dice al pie de cada página y en la pantalla de entrada, y sus cuentas usan el dominio `socios.example.com`.
-- El asistente usa IA gratis, con cuotas: entre todos los visitantes puede responder unos 110 mensajes al día. Cuando se acaban, el chat avisa que está descansando y se puede seguir reservando en la grilla.
+- El asistente usa IA gratis, con cuotas: entre todos los visitantes puede responder unos 90 mensajes al día. Cuando se acaban, el chat avisa que está descansando y se puede seguir reservando en la grilla.
 - El modelo se puede equivocar y no responde siempre igual (ver las evals). El chat lo avisa, y las reservas no dependen de lo que diga: las reglas las revisa la API y nada se reserva sin confirmar.
 - La conversación vive en el navegador: si se recarga la página, se pierde.
 - Las confirmaciones del chat no van firmadas. Quien escriba a mano la conversación puede inventar una confirmación, pero solo para reservar o cancelar a su propio nombre lo que ya puede hacer en la página.

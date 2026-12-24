@@ -7,7 +7,7 @@ import { defaultSettingsMiddleware, type EmbeddingModel, wrapLanguageModel } fro
 
 // Los modelos con los que conversa, en el orden de la cadena de respaldo (ver respaldo.ts).
 //
-// Primero los de Groq, porque su plan gratis da 1.000 pedidos y 200.000 tokens al día por modelo, y cada modelo
+// Primero los de Groq, porque su plan gratis da 100 pedidos y 200.000 tokens al día por modelo, y cada modelo
 // tiene su propia cuota: si se acaba la de uno, el siguiente sigue atendiendo.
 // - gpt-oss-120b, un modelo abierto de OpenAI que Groq atiende muy rápido y que sabe usar herramientas.
 // - gpt-oss-20b, su hermano chico: el mismo formato, un poco menos preciso.
