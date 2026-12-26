@@ -10,7 +10,7 @@ export function TiraDeDias({ dias, elegido, onElegir }: Props) {
   const hoy = dias[0];
 
   return (
-    <div role="group" aria-label="Día" className="grid grid-cols-7 gap-1.5">
+    <div role="group" aria-label="Día" className="flex gap-1.5">
       {dias.map((dia) => {
         const activo = dia === elegido;
         return (
@@ -20,7 +20,8 @@ export function TiraDeDias({ dias, elegido, onElegir }: Props) {
             aria-pressed={activo}
             aria-label={diaLargo(dia)}
             onClick={() => onElegir(dia)}
-            className={`flex flex-col items-center rounded-xl py-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+            // Cada botón parte del ancho de su texto: "Mañana" necesita más que "lun"
+            className={`flex flex-auto flex-col items-center rounded-xl px-0.5 py-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
               activo
                 ? "bg-white text-emerald-950"
                 : "bg-black/15 hover:bg-black/25"

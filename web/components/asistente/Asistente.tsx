@@ -293,7 +293,8 @@ export function Asistente({ abierto, onCerrar, conSesion, onCambioDeReserva }: P
       aria-modal={pantallaAngosta || undefined}
       data-panel-del-asistente=""
       onKeyDown={mantenerElFoco}
-      className="fixed inset-0 z-30 flex flex-col bg-white motion-safe:animate-abrir-panel sm:inset-auto sm:top-4 sm:right-4 sm:bottom-4 sm:w-96 sm:overflow-hidden sm:rounded-2xl sm:border sm:border-slate-200 sm:shadow-2xl lg:top-0 lg:right-0 lg:bottom-0 lg:rounded-none lg:border-y-0 lg:border-r-0 lg:shadow-xl"
+      // "text-slate-900": la página de reservar tiene letra blanca, y sin esto el chat la heredaría
+      className="fixed inset-0 z-30 flex flex-col bg-white text-slate-900 motion-safe:animate-abrir-panel sm:inset-auto sm:top-4 sm:right-4 sm:bottom-4 sm:w-96 sm:overflow-hidden sm:rounded-2xl sm:border sm:border-slate-200 sm:shadow-2xl lg:top-0 lg:right-0 lg:bottom-0 lg:rounded-none lg:border-y-0 lg:border-r-0 lg:shadow-xl"
     >
       {/* El encabezado con la marca del club: el azul, las líneas de la cancha y la pelota del logo */}
       <header className="relative flex items-center gap-3 overflow-hidden bg-blue-900 py-3 pr-2 pl-4 text-white">
