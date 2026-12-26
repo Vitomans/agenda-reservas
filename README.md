@@ -8,9 +8,9 @@ Una app de reservas para un club de pádel ficticio, con un **asistente con IA**
 
 **Documentación de la API: [volea-reservas.vercel.app/docs](https://volea-reservas.vercel.app/docs)**, con Swagger UI, para leer cada ruta y probarla desde el navegador.
 
-![El asistente busca horas libres, reserva con la confirmación de la persona y la grilla salta sola a esa hora](docs/asistente.gif)
+![El asistente busca horas libres, reserva con la confirmación de la persona y la página salta sola a esa cancha](docs/asistente.gif)
 
-*Se le pregunta al asistente si hay cancha mañana después de las 7 y muestra las horas libres como botones. Al tocar una, pide confirmar con una tarjeta que trae el precio y el pronóstico del tiempo. Al confirmar, se reserva como invitado, el chat muestra el pronóstico de esas horas (las canchas son al aire libre) y la grilla de al lado salta sola a esa cancha y a esa hora. Después responde si arriendan paletas y dice de qué documento del club lo sacó.*
+*Se le pregunta al asistente si hay cancha mañana después de las 7 y muestra las horas libres como botones. Al tocar una, pide confirmar con una tarjeta que trae el precio y el pronóstico del tiempo. Al confirmar, se reserva como invitado y la página salta sola a ese día y esa hora, con la cancha marcada como tuya. Al final responde si arriendan paletas y dice de qué documento del club lo sacó.*
 
 ## El asistente con IA
 
@@ -221,9 +221,9 @@ Los errores siempre vuelven en JSON, por ejemplo `{ "error": "Email o contraseñ
 
 ## Tiempo real
 
-![Dos jugadores en la misma cancha: la segunda pantalla se actualiza sola](docs/demo.gif)
+![Dos jugadores miran las mismas canchas: la segunda pantalla se actualiza sola](docs/demo.gif)
 
-*Dos jugadores miran la misma cancha. El jugador 1 reserva las 17:00 y en la pantalla del jugador 2 aparece ocupada al instante. Después los dos eligen las 18:00, el jugador 1 la reserva primero y al jugador 2 se le avisa en el momento.*
+*Dos jugadores miran la misma hora. El jugador 1 reserva la Cancha 1 y en la pantalla del jugador 2 aparece gente jugando en ella al instante. Después los dos eligen la Cancha 2, el jugador 1 la reserva primero y al jugador 2 se le avisa en el momento.*
 
 La API y Socket.io comparten un mismo servidor HTTP. Cuando se crea o se cancela una reserva, la API avisa a todos los navegadores que están mirando esa cancha, y cada uno vuelve a pedir sus horarios. Nadie tiene que recargar la página.
 
