@@ -253,7 +253,7 @@ const esquemas = {
   ErrorDelAsistente: {
     type: "object",
     properties: {
-      error: { type: "string", example: "El asistente está descansando. Mientras tanto, puedes reservar en la grilla." },
+      error: { type: "string", example: "El asistente está descansando. Mientras tanto, puedes reservar en la página." },
       cerrarElChat: {
         type: "boolean",
         description: "true si el asistente no va a poder responder por un buen rato: la página cierra el chat y ofrece la grilla",

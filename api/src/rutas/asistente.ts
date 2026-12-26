@@ -37,7 +37,7 @@ export const MENSAJE_DE_ERROR = "El asistente tuvo un problema y no pudo respond
 // Cuando ningún modelo puede responder (ver asistente/respaldo.ts). Si alguno vuelve pronto, la persona
 // puede reintentar en unos segundos; si no, el chat se cierra y se le ofrece la grilla, que funciona sin IA.
 export const ASISTENTE_OCUPADO = "El asistente está atendiendo muchas consultas. Prueba de nuevo en unos segundos.";
-export const ASISTENTE_DESCANSANDO = "El asistente está descansando. Mientras tanto, puedes reservar en la grilla.";
+export const ASISTENTE_DESCANSANDO = "El asistente está descansando. Mientras tanto, puedes reservar en la página.";
 const ESPERA_CORTA_MS = 60_000;
 
 // Lo que recibe la página cuando el asistente no puede responder. Llega siempre con la misma forma,
@@ -64,7 +64,7 @@ function limiteDeMensajes(minutos: number, limite: number, respuesta: { error: s
 // pero responde que el asistente no está disponible.
 // "modeloDeVectores" es null cuando no hay clave de Gemini: el asistente busca en la información del club por palabras.
 // "avisador" y "cartero" son los mismos de las rutas de las reservas: al reservar por el chat se avisa en vivo
-// y se envía el correo, igual que al reservar en la grilla.
+// y se envía el correo, igual que al reservar en la página.
 // "meteorologo" trae el pronóstico del tiempo: el mismo de la barra para reservar, así los dos usan la misma consulta.
 // Es una función por la misma razón que crearRutasAuth: cada app de los tests tiene sus propios contadores.
 export function crearRutasAsistente({
@@ -91,7 +91,7 @@ export function crearRutasAsistente({
   });
   // Por hoy ya no puede escribir más: el chat se cierra y se le ofrece la grilla
   const porDia = limiteDeMensajes(24 * 60, MENSAJES_AL_DIA, {
-    error: "Llegaste al máximo de mensajes al asistente por hoy. Puedes seguir reservando en la grilla.",
+    error: "Llegaste al máximo de mensajes al asistente por hoy. Puedes seguir reservando en la página.",
     cerrarElChat: true,
   });
   // El total del día entre todos los visitantes, para no gastar toda la cuota gratis (ver MENSAJES_DEL_CLUB_AL_DIA)
