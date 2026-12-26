@@ -115,7 +115,7 @@ export function Asistente({ abierto, onCerrar, conSesion, onCambioDeReserva }: P
     if (abierto) campo.current?.focus();
   }, [abierto]);
 
-  // Si el chat se cierra, el campo queda deshabilitado y el foco del teclado se perdería: pasa a "Ir a la grilla"
+  // Si el chat se cierra, el campo queda deshabilitado y el foco del teclado se perdería: pasa a "Ir a las canchas"
   useEffect(() => {
     if (cerrado) botonDeLaGrilla.current?.focus();
   }, [cerrado]);
@@ -303,7 +303,7 @@ export function Asistente({ abierto, onCerrar, conSesion, onCambioDeReserva }: P
         </span>
         <div className="relative min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h2 id="titulo-del-asistente" className="font-display text-2xl leading-none font-bold uppercase italic">
+            <h2 id="titulo-del-asistente" className="font-display text-2xl leading-none font-bold">
               Asistente
             </h2>
             <span className="rounded-full bg-lime-400 px-1.5 py-0.5 text-[10px] leading-none font-bold tracking-wider text-slate-900">
@@ -398,7 +398,7 @@ export function Asistente({ abierto, onCerrar, conSesion, onCambioDeReserva }: P
                 {problema.mensaje}
               </p>
               <Boton ref={botonDeLaGrilla} onClick={cerrar} className="mt-3 w-full">
-                Ir a la grilla
+                Ir a las canchas
               </Boton>
             </div>
           ) : (

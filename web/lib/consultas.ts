@@ -1,7 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { pedirApi } from "./api";
 import type {
-  Bloque,
   Horario,
   HoraDelClub,
   HoraDelPronostico,
@@ -65,18 +64,7 @@ export function useRecursos() {
   });
 }
 
-export function useDisponibilidad(recursoId: string | undefined, fecha: string | undefined) {
-  return useQuery({
-    queryKey: [...claves.disponibilidad, recursoId, fecha],
-    queryFn: async () =>
-      (await pedirApi<{ bloques: Bloque[] }>(`/recursos/${recursoId}/disponibilidad?fecha=${fecha}`)).bloques,
-    // No se pide hasta saber qué cancha y qué día mirar
-    enabled: Boolean(recursoId && fecha),
-  });
-}
-
-// Todo el club en un día, hora por hora: la vista "¿A qué hora quieres jugar?".
-// Su clave empieza igual que la de las grillas, así se marca como vieja junto con ellas al reservar o cancelar.
+// Todo el club en un día, hora por hora: lo que muestra la página de reservar
 export function useDisponibilidadDelClub(fecha: string | undefined) {
   return useQuery({
     queryKey: [...claves.disponibilidadDelClub, fecha],

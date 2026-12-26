@@ -31,7 +31,7 @@ export function Cargando({ texto = "Cargando…" }: { texto?: string }) {
   }, []);
 
   return (
-    <div role="status" className="flex flex-col items-center gap-3 py-16 text-sm text-slate-500">
+    <div role="status" className="flex flex-col items-center gap-3 py-16 text-sm opacity-80">
       <div className="flex items-center gap-3">
         <Ruedita />
         {texto}

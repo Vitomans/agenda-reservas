@@ -29,15 +29,7 @@ export type RecursoAdmin = Recurso & {
 
 export type EstadoBloque = "libre" | "ocupado" | "mio" | "pasado";
 
-export type Bloque = {
-  inicio: string;
-  fin: string;
-  hora: string; // por ejemplo "19:00", en la hora del club
-  estado: EstadoBloque;
-  precio: number; // en pesos chilenos
-};
-
-// Una hora del club con el estado de cada cancha a esa hora (la vista "¿A qué hora quieres jugar?")
+// Una hora del club con el estado de cada cancha a esa hora
 export type HoraDelClub = {
   inicio: string;
   fin: string;

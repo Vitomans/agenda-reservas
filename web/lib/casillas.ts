@@ -1,8 +1,7 @@
-import type { Bloque, EstadoBloque, HoraDelClub, Recurso } from "./tipos";
+import type { EstadoBloque, HoraDelClub, Recurso } from "./tipos";
 
 // Una "casilla" es una cancha a una hora, como una casilla del tablero del club.
-// Las dos formas de reservar (por cancha y por hora) se pasan a casillas, así lo demás funciona igual
-// en las dos: qué se eligió, si otra persona lo tomó mientras tanto y qué cambió en vivo.
+// Con el club en casillas es fácil saber qué se eligió, si otra persona lo tomó mientras tanto y qué cambió en vivo.
 export type Casilla = {
   cancha: Recurso;
   inicio: string;
@@ -14,11 +13,6 @@ export type Casilla = {
 
 // Lo que se eligió para reservar: una cancha a una hora
 export type Eleccion = { recursoId: string; inicio: string };
-
-// La grilla de una cancha: una casilla por hora
-export function casillasDeLaCancha(cancha: Recurso, bloques: Bloque[]): Casilla[] {
-  return bloques.map((bloque) => ({ ...bloque, cancha }));
-}
 
 // Todo el club: una casilla por cada cancha en cada hora
 export function casillasDelClub(horas: HoraDelClub[]): Casilla[] {

@@ -1,7 +1,6 @@
 import { formatearPesos } from "@/lib/dinero";
 import { diaLargo } from "@/lib/fechas";
 import type { HorariosLibres, PedidoDeHorarios } from "@/lib/tipos";
-import { CLASES_BOTON_DE_HORA, ESTADOS } from "../reservar/GrillaDeHorarios";
 import { Icono } from "./Iconos";
 
 type Props = {
@@ -11,7 +10,7 @@ type Props = {
   deshabilitado: boolean; // mientras el asistente responde
 };
 
-// Las horas libres que encontró el asistente, como botones con el mismo aspecto que la grilla de la página.
+// Las horas libres que encontró el asistente, como botones.
 // Al tocar una, se le pide esa hora al asistente. Si no hay ninguna (o el día no se puede reservar),
 // no se dibuja nada: el asistente lo explica con palabras.
 export function HorasLibres({ pedido, horarios, onPedir, deshabilitado }: Props) {
@@ -27,7 +26,7 @@ export function HorasLibres({ pedido, horarios, onPedir, deshabilitado }: Props)
       </p>
       <ul className="grid grid-cols-3 gap-2">
         {horarios.horas.map(({ hora, precio, canchas }) => {
-          // Corto en la pantalla ("2 libres", como en la grilla por hora) y completo para el lector de pantalla
+          // Corto en la pantalla ("2 libres") y completo para el lector de pantalla
           const libres = `${canchas.length} ${canchas.length === 1 ? "libre" : "libres"}`;
           const canchasLibres = `${canchas.length} ${canchas.length === 1 ? "cancha libre" : "canchas libres"}`;
           return (
@@ -38,7 +37,7 @@ export function HorasLibres({ pedido, horarios, onPedir, deshabilitado }: Props)
                 onClick={() => onPedir(hora)}
                 // Así un lector de pantalla dice "19:00, 2 canchas libres, $16.000"
                 aria-label={`${hora}, ${canchasLibres}, ${formatearPesos(precio)}`}
-                className={`${CLASES_BOTON_DE_HORA} ${ESTADOS.libre.clases} py-2 disabled:opacity-60`}
+                className="flex w-full flex-col items-center rounded-xl border border-slate-200 px-2 py-2 transition-colors hover:border-blue-600 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-default disabled:opacity-60"
               >
                 <span className="font-semibold tabular-nums">{hora}</span>
                 <span className="text-xs tabular-nums">{formatearPesos(precio)}</span>

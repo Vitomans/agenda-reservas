@@ -51,11 +51,22 @@ export function ZonaAbierta({ children }: { children: React.ReactNode }) {
     return <SinConexion />;
   }
 
+  // La página de reservar va sobre el pasto del club (ver .club en globals.css)
   if (isPending || usuario?.rol === "ADMIN") {
-    return <Cargando />;
+    return (
+      <div className="club min-h-dvh bg-pasto text-white">
+        <Cargando />
+      </div>
+    );
   }
 
-  return <ConEncabezado usuario={usuario}>{children}</ConEncabezado>;
+  return (
+    <div className="club min-h-dvh bg-pasto text-white">
+      <Encabezado usuario={usuario} />
+      <main className="mx-auto w-full max-w-6xl px-4 pt-3 pb-6 sm:pt-6">{children}</main>
+      <PieDePagina tono="claro" />
+    </div>
+  );
 }
 
 function ConEncabezado({ usuario, children }: { usuario: Usuario | null; children: React.ReactNode }) {

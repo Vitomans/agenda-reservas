@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { cancelarMisReservas, grilla } from "./ayudantes";
+import { cancelarMisReservas, mapa } from "./ayudantes";
 
 // El chat con el asistente de IA. En los e2e, la API responde con un asistente "de guion" (api/src/asistente/guion.ts):
 // no le pregunta nada a una IA, pero todo lo demás es de verdad (las herramientas, la base de datos, la tarjeta
@@ -36,11 +36,11 @@ test("el asistente busca horas libres, reserva con la confirmación de la person
   await expect(chat.getByRole("group", { name: "Reservada" })).toBeVisible();
   await expect(chat.getByText(`Quedó reservada: ${cancha}`)).toBeVisible();
 
-  // La grilla salta a ese día y a esa cancha, y la hora aparece como propia. En el computador se ve al lado del chat;
+  // El mapa salta a ese día y a esa hora, y la cancha aparece como propia. En el computador se ve al lado del chat;
   // en el celular, el chat ocupa la pantalla y hay que cerrarlo.
   if (isMobile) await chat.getByRole("button", { name: "Cerrar el asistente" }).click();
-  await expect(grilla(page)).toHaveAccessibleName(new RegExp(`^${cancha} · `));
-  await expect(grilla(page).getByRole("button", { name: `${hora}, Tu reserva` })).toBeVisible();
+  await expect(mapa(page)).toHaveAccessibleName(new RegExp(` · ${hora}$`));
+  await expect(mapa(page).getByRole("button", { name: `${cancha}, Tu reserva` })).toBeVisible();
 
   // Cancelar también pide confirmación
   if (isMobile) chat = await abrirElChat(page);
@@ -50,7 +50,7 @@ test("el asistente busca horas libres, reserva con la confirmación de la person
 
   await expect(chat.getByRole("group", { name: "Cancelada: la hora quedó libre" })).toBeVisible();
   if (isMobile) await chat.getByRole("button", { name: "Cerrar el asistente" }).click();
-  await expect(grilla(page).getByRole("button", { name: new RegExp(`^${hora}, Libre`) })).toBeVisible();
+  await expect(mapa(page).getByRole("button", { name: new RegExp(`^${cancha}, Libre`) })).toBeVisible();
 });
 
 test("el asistente dice el pronóstico del tiempo por tramos", async ({ page }) => {

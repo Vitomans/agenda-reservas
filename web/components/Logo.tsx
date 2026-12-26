@@ -2,7 +2,7 @@
 export function Logo({ tono = "oscuro" }: { tono?: "oscuro" | "claro" }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 font-display text-[1.3em] leading-none font-bold tracking-wide uppercase italic ${
+      className={`inline-flex items-center gap-2 font-logo text-[1.3em] leading-none font-bold tracking-wide uppercase italic ${
         tono === "claro" ? "text-white" : "text-slate-900"
       }`}
     >

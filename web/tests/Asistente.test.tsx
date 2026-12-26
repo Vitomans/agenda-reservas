@@ -293,7 +293,7 @@ describe("Asistente", () => {
   });
 
   it("si el asistente está descansando, el chat se cierra y ofrece la grilla", async () => {
-    const descansando = "El asistente está descansando. Mientras tanto, puedes reservar en la grilla.";
+    const descansando = "El asistente está descansando. Mientras tanto, puedes reservar en la página.";
     simularApi(
       () =>
         new Response(JSON.stringify({ error: descansando, cerrarElChat: true }), {
@@ -311,9 +311,9 @@ describe("Asistente", () => {
     expect(screen.queryByRole("button", { name: "Reintentar" })).not.toBeInTheDocument();
     expect(screen.getByLabelText("Escribe tu pregunta")).toBeDisabled();
     // El foco del teclado no se pierde: pasa al botón que lleva a la grilla
-    expect(screen.getByRole("button", { name: "Ir a la grilla" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Ir a las canchas" })).toHaveFocus();
 
-    await userEvent.click(screen.getByRole("button", { name: "Ir a la grilla" }));
+    await userEvent.click(screen.getByRole("button", { name: "Ir a las canchas" }));
     expect(onCerrar).toHaveBeenCalled();
   });
 

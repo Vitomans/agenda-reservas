@@ -10,7 +10,7 @@ export function TiraDeDias({ dias, elegido, onElegir }: Props) {
   const hoy = dias[0];
 
   return (
-    <div role="group" aria-label="Día" className="grid grid-cols-7 gap-1.5 sm:gap-2">
+    <div role="group" aria-label="Día" className="grid grid-cols-7 gap-1.5">
       {dias.map((dia) => {
         const activo = dia === elegido;
         return (
@@ -20,13 +20,13 @@ export function TiraDeDias({ dias, elegido, onElegir }: Props) {
             aria-pressed={activo}
             aria-label={diaLargo(dia)}
             onClick={() => onElegir(dia)}
-            className={`flex flex-col items-center rounded-xl border py-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+            className={`flex flex-col items-center rounded-xl py-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
               activo
-                ? "border-blue-700 bg-blue-700 text-white"
-                : "border-slate-200 bg-white text-slate-700 hover:border-slate-400"
+                ? "bg-white text-emerald-950"
+                : "bg-black/15 hover:bg-black/25"
             }`}
           >
-            <span className={`text-[11px] font-medium sm:text-xs ${activo ? "text-blue-100" : "text-slate-500"}`}>
+            <span className={`text-[11px] font-medium @5xl:text-xs`}>
               {nombreDelDia(dia, hoy)}
             </span>
             <span className="text-lg font-semibold tabular-nums">{numeroDelDia(dia)}</span>

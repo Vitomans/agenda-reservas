@@ -21,10 +21,10 @@ export function Encabezado({ usuario }: { usuario: Usuario | null }) {
   const cerrarSesion = useCerrarSesion();
 
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+    <header className="bg-pasto text-white transition-colors duration-500">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
         <Link href={usuario ? paginaDeInicio(usuario.rol) : "/"} className="text-lg" aria-label="Volea, ir al inicio">
-          <Logo />
+          <Logo tono="claro" />
         </Link>
 
         {/* En el celular el menú baja a una segunda línea */}
@@ -38,7 +38,7 @@ export function Encabezado({ usuario }: { usuario: Usuario | null }) {
                   href={enlace.href}
                   aria-current={activo ? "page" : undefined}
                   className={`rounded-lg px-3 py-2 text-sm font-medium ${
-                    activo ? "bg-blue-50 text-blue-800" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    activo ? "bg-black/20" : "text-white/85 hover:bg-black/10 hover:text-white"
                   }`}
                 >
                   {enlace.texto}
@@ -51,7 +51,7 @@ export function Encabezado({ usuario }: { usuario: Usuario | null }) {
         <div className="ml-auto flex items-center gap-3">
           {usuario ? (
             <>
-              <span className="hidden text-sm text-slate-600 sm:inline">
+              <span className="hidden text-sm text-white/90 sm:inline">
                 {usuario.nombre}
                 {usuario.rol === "ADMIN" && (
                   <span className="ml-2 rounded-full bg-lime-100 px-2 py-0.5 text-xs font-medium text-lime-800">Admin</span>
@@ -64,7 +64,7 @@ export function Encabezado({ usuario }: { usuario: Usuario | null }) {
           ) : (
             <Link
               href="/login"
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
+              className="rounded-lg border border-white/70 px-4 py-2 text-sm font-medium hover:bg-black/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Entrar
             </Link>

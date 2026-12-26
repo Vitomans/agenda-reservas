@@ -47,8 +47,8 @@ export function textoDelCambio(cambios: CambioEnLaGrilla[]) {
 }
 
 // Devuelve los cambios más recientes de lo que se está mirando, y los borra después de unos segundos.
-// "clave" identifica qué se mira (la vista, la cancha y el día): si cambia, no se compara con lo de antes,
-// porque elegir otra cancha no es un cambio en vivo.
+// "clave" identifica qué se mira (el día): si cambia, no se compara con lo de antes,
+// porque elegir otro día no es un cambio en vivo.
 // Ojo: "casillas" tiene que ser el mismo arreglo mientras los datos no cambien (por ejemplo, con useMemo).
 export function useCambiosEnVivo(casillas: Casilla[] | undefined, clave: string) {
   const [anterior, setAnterior] = useState({ casillas, clave });

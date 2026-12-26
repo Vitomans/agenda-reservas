@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, Geist } from "next/font/google";
+import { Barlow_Condensed, Geist, Outfit } from "next/font/google";
 import { Proveedores } from "./proveedores";
 import "./globals.css";
 
@@ -8,7 +8,14 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-// La letra de los títulos: angosta, gruesa y en cursiva, como la de un marcador deportivo
+// La letra de los títulos: redonda y gruesa
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  weight: ["700"],
+});
+
+// La letra del logo: angosta, gruesa y en cursiva, como la de un marcador deportivo
 const barlowCondensed = Barlow_Condensed({
   variable: "--font-barlow-condensed",
   subsets: ["latin"],
@@ -50,7 +57,7 @@ export const viewport: Viewport = {
 // para dejarle lugar a la derecha, y en el celular la página de atrás no se mueve
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${geistSans.variable} ${barlowCondensed.variable}`}>
+    <html lang="es" className={`${geistSans.variable} ${outfit.variable} ${barlowCondensed.variable}`}>
       <body className="min-h-dvh bg-slate-50 font-sans text-slate-900 antialiased max-sm:has-[[data-panel-del-asistente]]:overflow-hidden lg:has-[[data-panel-del-asistente]]:pr-96">
         <Proveedores>{children}</Proveedores>
       </body>

@@ -53,19 +53,6 @@ describe("BarraParaReservar", () => {
     expect(screen.getByRole("link", { name: "Inicia sesión" })).toHaveAttribute("href", "/login");
   });
 
-  it("en la vista por hora deja cambiar de cancha", async () => {
-    const onElegirCancha = vi.fn();
-    dibujar({
-      canchasLibres: [CASILLA.cancha, { id: "cancha-4", nombre: "Cancha 4" }],
-      onElegirCancha,
-    });
-
-    expect(screen.getByRole("button", { name: "Cancha 2" })).toHaveAttribute("aria-pressed", "true");
-    await userEvent.click(screen.getByRole("button", { name: "Cancha 4" }));
-
-    expect(onElegirCancha).toHaveBeenCalledWith("cancha-4");
-  });
-
   it("con pronóstico, muestra el tiempo que hará a esa hora y de dónde sale", () => {
     dibujar({ pronostico: { hora: "19:00", grados: 18, cielo: "lluvia-ligera", descripcion: "lluvia ligera", deNoche: false } });
 
